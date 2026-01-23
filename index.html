@@ -3,424 +3,819 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Maturité IA - Yeita Product Collective</title>
-
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
+    <title>Initiative Learning - Centre de Ressources</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --primary: #2563eb;
+            --secondary: #475569;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
             line-height: 1.6;
         }
 
-        .container {
-            max-width: 900px;
+        /* Navigation */
+        nav {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
-            text-align: center;
+        .nav-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
         }
 
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            font-weight: 700;
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            margin-left: 1rem;
+            font-size: 0.9rem;
         }
 
-        .header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
+        .nav-links a:hover {
+            color: var(--primary);
         }
 
-        .content {
-            padding: 40px 30px;
+        /* Contenu Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
         }
 
-        .intro {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            border-left: 4px solid #667eea;
+        h2 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .intro h2 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 1.5rem;
+        /* Badges & Tags */
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .tag.pm { background-color: #dcfce7; color: #15803d; }
+        .tag.pmm { background-color: #fce7f3; color: #be185d; }
+        .tag.tech { background-color: #f1f5f9; color: #334155; }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
-        .intro ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .intro li {
-            padding: 8px 0;
-            color: #555;
-        }
-
-        .intro li:before {
-            content: "✨ ";
-            margin-right: 8px;
-        }
-
-        .question-container {
-            display: none;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        .question-container.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .progress-bar {
+        table {
             width: 100%;
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            transition: width 0.3s ease;
-            border-radius: 10px;
-        }
-
-        .question-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .question-number {
-            background: #667eea;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
+            border-collapse: collapse;
             font-size: 0.9rem;
         }
 
-        .category-badge {
-            background: #e9ecef;
-            color: #495057;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
         }
 
-        .question-text {
-            font-size: 1.3rem;
-            color: #2d3436;
-            margin-bottom: 30px;
+        th {
+            background-color: #f1f5f9;
             font-weight: 600;
-            line-height: 1.5;
         }
 
-        .answers {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f8fafc; }
 
-        .answer-option {
-            background: #f8f9fa;
-            border: 2px solid #e9ecef;
-            padding: 20px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .answer-option:hover {
-            border-color: #667eea;
-            background: #f0f3ff;
-            transform: translateX(5px);
-        }
-
-        .answer-option input[type="radio"] {
-            display: none;
-        }
-
-        .answer-option.selected {
-            border-color: #667eea;
-            background: #f0f3ff;
-        }
-
-        .answer-option.correct {
-            border-color: #28a745;
-            background: #d4edda;
-        }
-
-        .answer-option.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
-        }
-
-        .answer-label {
-            display: flex;
-            align-items: flex-start;
-            cursor: pointer;
-        }
-
-        .answer-letter {
-            background: #667eea;
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-
-        .answer-option.correct .answer-letter { background: #28a745; }
-        .answer-option.incorrect .answer-letter { background: #dc3545; }
-
-        .answer-text {
-            flex: 1;
-            color: #2d3436;
-            font-size: 1rem;
-        }
-
-        .feedback {
-            display: none;
-            margin-top: 15px;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-
-        .feedback.show {
-            display: block;
-            animation: fadeIn 0.3s ease-in;
-        }
-
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
-        }
-
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            border-left: 4px solid #dc3545;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-            gap: 15px;
-        }
-
-        .btn {
-            padding: 14px 32px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            flex: 1;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #e9ecef;
-            color: #495057;
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            background: #dee2e6;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .results { display: none; }
-        .results.active { display: block; animation: fadeIn 0.5s ease-in; }
-
-        .results-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .results-header h2 {
-            font-size: 2.5rem;
-            color: #2d3436;
-            margin-bottom: 15px;
-        }
-
-        .overall-score {
-            font-size: 3rem;
-            color: #667eea;
-            font-weight: 700;
-            margin: 20px 0;
-        }
-
-        .chart-container {
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 12px;
-        }
-
-        .dimensions-list {
+        /* Grille de cartes (pour Livres, Vidéos, etc) */
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-top: 40px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
 
-        .dimension-item {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
-        }
-
-        .dimension-name {
-            font-weight: 600;
-            color: #2d3436;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
-        .dimension-score {
-            font-size: 1.8rem;
-            color: #667eea;
-            font-weight: 700;
-        }
-
-        .dimension-score span {
-            font-size: 1rem;
-            color: #6c757d;
-        }
-
-        .interpretation {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 20px;
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
             border-radius: 8px;
-            margin-top: 30px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .interpretation h3 {
-            color: #856404;
-            margin-bottom: 15px;
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .interpretation ul {
-            list-style: none;
-            padding-left: 0;
-        }
+        .card h3 { margin-top: 0; font-size: 1.1rem; }
+        .card p { font-size: 0.9rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .card .meta { font-size: 0.8rem; color: #94a3b8; margin-top: 1rem; }
 
-        .interpretation li {
-            padding: 8px 0;
-            color: #856404;
-        }
-
-        .start-screen {
-            text-align: center;
-            padding: 40px 0;
-        }
-
-        .start-screen .btn {
-            max-width: 300px;
-            margin: 30px auto 0;
-            display: block;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 { font-size: 1.8rem; }
-            .question-text { font-size: 1.1rem; }
-            .dimensions-list { grid-template-columns: 1fr; }
-            .navigation { flex-direction: column; }
-        }
-
-        .legend {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 12px;
-        }
-
-        .legend h4 {
-            margin-bottom: 15px;
-            color: #2d3436;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            margin: 10px 0;
+        a.btn-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
             font-size: 0.9rem;
         }
+        
+        a.btn-link:hover { text-decoration: underline; }
 
-        .legend-color {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            margin-right: 10px;
+        /* Recherche */
+        #searchInput {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 200px;
         }
 
-        .expert { background: #28a745; }
-        .solid { background: #17a2b8; }
-        .base { background: #ffc107; }
-        .explore { background: #dc3545; }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
     </style>
 </head>
-
 <body>
 
-    <!-- PLACE TON HTML ICI (contenu du quiz) -->
+<nav>
+    <div class="nav-container">
+        <div class="nav-title">📚 Initiative Learning</div>
+        <input type="text" id="searchInput" placeholder="Rechercher..." onkeyup="filterContent()">
+        <div class="nav-links">
+            <a href="#events">Évènements</a>
+            <a href="#books">Bibliothèque</a>
+            <a href="#podcasts">Podcasts & Vidéos</a>
+            <a href="#influencers">Influenceurs</a>
+            <a href="#tools">Outils & Gems</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section id="events">
+        <h2>🗓️ Évènements & Conférences</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Évènement</th>
+                        <th>Domaine</th>
+                        <th>Dates</th>
+                        <th>Lieu</th>
+                        <th>Prix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>CES Tech Trends x FDDay</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>AI for Industry Summit</td><td><span class="tag tech">IA</span></td><td>2026?</td><td>Paris (Grand Palais)</td><td>660€</td></tr>
+                    <tr><td>NRF Retail Big Show</td><td><span class="tag">Retail</span></td><td>2026?</td><td>Porte de Versailles</td><td>-</td></tr>
+                    <tr><td>BIG / Bpifrance Inno Génération</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>Accor Arena</td><td>Gratuit</td></tr>
+                    <tr><td>Flupa “Design médical"</td><td><span class="tag">Design</span></td><td>2026?</td><td>Ecole 42, Paris</td><td>Gratuit</td></tr>
+                    <tr><td>Big Data & AI Paris 2025</td><td><span class="tag tech">Data</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>Agile en Seine 2025</td><td><span class="tag">Agile</span></td><td>2026?</td><td>Issy-les-Moulineaux</td><td>330€ - 450€</td></tr>
+                    <tr><td>CX Circle</td><td><span class="tag">Design</span></td><td>2026?</td><td>Paris 6e</td><td>Gratuit</td></tr>
+                    <tr><td>Tech Show Paris</td><td><span class="tag tech">Cyber</span></td><td>2026?</td><td>Porte de Versailles</td><td>Gratuit</td></tr>
+                    <tr><td>WebSummit</td><td><span class="tag tech">Tech</span></td><td>2026?</td><td>Lisbonne</td><td>-</td></tr>
+                    <tr><td>School of Product</td><td><span class="tag pm">Produit</span></td><td>2026?</td><td>Paris</td><td>-</td></tr>
+                    <tr><td>Tech For Retail</td><td><span class="tag">Retail</span></td><td>2026?</td><td>-</td><td>Gratuit / 99€</td></tr>
+                    <tr><td>CES Vegas</td><td><span class="tag tech">Tech</span></td><td>6-9 Jan 2026</td><td>Las Vegas</td><td>-</td></tr>
+                    <tr><td>TedX Paris</td><td><span class="tag">Inspi</span></td><td>10 Fév 2026</td><td>Grand Rex, Paris</td><td>-</td></tr>
+                    <tr><td>One To One</td><td><span class="tag">Retail</span></td><td>10-12 Mars 2026</td><td>Monaco</td><td>-</td></tr>
+                    <tr><td>VivaTech</td><td><span class="tag tech">Tech</span></td><td>17-20 Juin 2026</td><td>Paris</td><td>-</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="books">
+        <h2>📖 Bibliothèque & Lectures</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Discovery Discipline</h3>
+                <p><strong>Auteurs:</strong> Tristan Charvillat, Rémi Guyot</p>
+                <span class="tag pm">Méthodologie</span>
+                <p>La méthode radicale pour exceller en Product Discovery. Un classique pour les experts.</p>
+            </div>
+            <div class="card">
+                <h3>Livre Blanc : Les organisations orientées produit</h3>
+                <p><strong>Auteur:</strong> Thiga</p>
+                <span class="tag pm">Organisation</span>
+                <p>Explique comment transformer une organisation traditionnelle en organisation orientée Produit.</p>
+            </div>
+            <div class="card">
+                <h3>Steve Jobs</h3>
+                <p><strong>Auteur:</strong> Walter Isaacson</p>
+                <span class="tag">Biographie</span>
+                <p>Génial, un classique. Retour d'expérience inspirant.</p>
+            </div>
+            <div class="card">
+                <h3>Obviously Awesome</h3>
+                <p><strong>Auteur:</strong> April Dunford</p>
+                <span class="tag pmm">PMM</span>
+                <p>How to Nail Product Positioning so Customers Get It, Buy It, Love It.</p>
+            </div>
+            <div class="card">
+                <h3>Le Mom Test</h3>
+                <p><strong>Auteur:</strong> Rob Fitzpatrick</p>
+                <span class="tag pm">User Research</span>
+                <p>Comment parler avec les clients et apprendre si votre idée est bonne quand tout le monde vous ment.</p>
+            </div>
+            <div class="card">
+                <h3>Le principe de Peter</h3>
+                <p><strong>Auteurs:</strong> L.J. Peter, R. Hull</p>
+                <span class="tag">Société</span>
+                <p>Pourquoi tout employé tend à s'élever jusqu'à son seuil d'incompétence. Drôle et instructif.</p>
+            </div>
+             <div class="card">
+                <h3>Zero to One</h3>
+                <p><strong>Auteur:</strong> Peter Thiel</p>
+                <span class="tag tech">Start-up</span>
+            </div>
+            <div class="card">
+                <h3>La vache pourpre</h3>
+                <p><strong>Auteur:</strong> Seth Godin</p>
+                <span class="tag pmm">Marketing</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcasts">
+        <h2>🎧 Podcasts & Vidéos</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Clé de voute</h3>
+                <span class="tag pm">PM</span>
+                <p>Podcast sur le Product Management.</p>
+                <a href="https://podcast.ausha.co/clef-de-voute" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Lenny Rachitsky</h3>
+                <span class="tag pm">PM</span>
+                <p>Référence mondiale en Product.</p>
+                <a href="https://www.lennyrachitsky.com/" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Product Marketing Stories</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Histoires de Product Marketing.</p>
+                <a href="https://podcast.ausha.co/product-marketing-stories" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Scrum Life</h3>
+                <span class="tag pm">Youtube</span>
+                <p>Vidéos sur l'agilité et le Scrum.</p>
+                <a href="#" class="btn-link">Voir la chaîne ↗</a>
+            </div>
+             <div class="card">
+                <h3>Podcast sur l'IA</h3>
+                <span class="tag tech">IA</span>
+                <p>Attachment Hacking and the Rise of AI Psychosis</p>
+                <a href="https://podcasts.apple.com/us/podcast/attachment-hacking-and-the-rise-of-ai-psychosis/id1460030305?i=1000746022778" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="influencers">
+        <h2>⭐ Influenceurs & Newsletters</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom / Titre</th>
+                        <th>Type</th>
+                        <th>Sujet / Cible</th>
+                        <th>Lien</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Aakash Gupta</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/aagupta/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Pawel Huryn</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/pawel-huryn/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>April Dunford</td><td>Influenceur</td><td>PMM</td><td><a href="https://www.linkedin.com/in/aprildunford/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Marty Cagan</td><td>Influenceur</td><td>PM</td><td><a href="https://www.linkedin.com/in/cagan/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>The Product Compass</td><td>Newsletter</td><td>Product / IA</td><td><a href="https://www.productcompass.pm/" target="_blank">Site</a></td></tr>
+                    <tr><td>Lenny's Newsletter</td><td>Newsletter</td><td>Product General</td><td><a href="https://www.lennysnewsletter.com/" target="_blank">Site</a></td></tr>
+                    <tr><td>Tech Trash</td><td>Newsletter</td><td>Tech / Humour</td><td><a href="https://www.techtrash.fr/" target="_blank">Site</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tools">
+        <h2>🛠️ Outils, Decks & Partage (Yeiting)</h2>
+        <div class="grid">
+             <div class="card">
+                <h3>Gem: Explain it like Feynman</h3>
+                <span class="tag">Gemini</span>
+                <p>Pour l'inspiration et la vulgarisation.</p>
+                <a href="https://gemini.google.com/u/0/gem/056956f3d132" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Gem: Prompt Help</h3>
+                <span class="tag">Gemini</span>
+                <p>Aide à la rédaction de prompts.</p>
+                <a href="https://gemini.google.com/u/0/gem/daa47bdcd0af" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Deck: Kézako PMM ?</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Présentation par Alexandra.</p>
+                <a href="#" class="btn-link">Voir Slides ↗</a>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Retour d'xp Vibe Coding</h3>
+                <span class="tag">Interne</span>
+                <p>Owner: Clément | Status: Pas confirmé</p>
+            </div>
+             <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Les fondamentaux de l'IA</h3>
+                <span class="tag">Interne</span>
+                <p>Status: Pas confirmé</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Généré le 23 Janvier 2026 | Basé sur les fichiers "Initiative learning"</p>
+</footer>
+
+<script>
+    // Script simple de recherche
+    function filterContent() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        let rows = document.getElementsByTagName('tr');
+
+        // Filtrer les cartes
+        for (let i = 0; i < cards.length; i++) { 
+            if (cards[i].innerText.toLowerCase().includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+
+        // Filtrer les lignes de tableau (sauf les headers)
+        for (let i = 1; i < rows.length; i++) {
+            if (rows[i].innerText.toLowerCase().includes(input)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiative Learning - Centre de Ressources</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #475569;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            margin-left: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Contenu Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Badges & Tags */
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .tag.pm { background-color: #dcfce7; color: #15803d; }
+        .tag.pmm { background-color: #fce7f3; color: #be185d; }
+        .tag.tech { background-color: #f1f5f9; color: #334155; }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f8fafc; }
+
+        /* Grille de cartes (pour Livres, Vidéos, etc) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { margin-top: 0; font-size: 1.1rem; }
+        .card p { font-size: 0.9rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .card .meta { font-size: 0.8rem; color: #94a3b8; margin-top: 1rem; }
+
+        a.btn-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        a.btn-link:hover { text-decoration: underline; }
+
+        /* Recherche */
+        #searchInput {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 200px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="nav-title">📚 Initiative Learning</div>
+        <input type="text" id="searchInput" placeholder="Rechercher..." onkeyup="filterContent()">
+        <div class="nav-links">
+            <a href="#events">Évènements</a>
+            <a href="#books">Bibliothèque</a>
+            <a href="#podcasts">Podcasts & Vidéos</a>
+            <a href="#influencers">Influenceurs</a>
+            <a href="#tools">Outils & Gems</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section id="events">
+        <h2>🗓️ Évènements & Conférences</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Évènement</th>
+                        <th>Domaine</th>
+                        <th>Dates</th>
+                        <th>Lieu</th>
+                        <th>Prix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>CES Tech Trends x FDDay</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>AI for Industry Summit</td><td><span class="tag tech">IA</span></td><td>2026?</td><td>Paris (Grand Palais)</td><td>660€</td></tr>
+                    <tr><td>NRF Retail Big Show</td><td><span class="tag">Retail</span></td><td>2026?</td><td>Porte de Versailles</td><td>-</td></tr>
+                    <tr><td>BIG / Bpifrance Inno Génération</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>Accor Arena</td><td>Gratuit</td></tr>
+                    <tr><td>Flupa “Design médical"</td><td><span class="tag">Design</span></td><td>2026?</td><td>Ecole 42, Paris</td><td>Gratuit</td></tr>
+                    <tr><td>Big Data & AI Paris 2025</td><td><span class="tag tech">Data</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>Agile en Seine 2025</td><td><span class="tag">Agile</span></td><td>2026?</td><td>Issy-les-Moulineaux</td><td>330€ - 450€</td></tr>
+                    <tr><td>CX Circle</td><td><span class="tag">Design</span></td><td>2026?</td><td>Paris 6e</td><td>Gratuit</td></tr>
+                    <tr><td>Tech Show Paris</td><td><span class="tag tech">Cyber</span></td><td>2026?</td><td>Porte de Versailles</td><td>Gratuit</td></tr>
+                    <tr><td>WebSummit</td><td><span class="tag tech">Tech</span></td><td>2026?</td><td>Lisbonne</td><td>-</td></tr>
+                    <tr><td>School of Product</td><td><span class="tag pm">Produit</span></td><td>2026?</td><td>Paris</td><td>-</td></tr>
+                    <tr><td>Tech For Retail</td><td><span class="tag">Retail</span></td><td>2026?</td><td>-</td><td>Gratuit / 99€</td></tr>
+                    <tr><td>CES Vegas</td><td><span class="tag tech">Tech</span></td><td>6-9 Jan 2026</td><td>Las Vegas</td><td>-</td></tr>
+                    <tr><td>TedX Paris</td><td><span class="tag">Inspi</span></td><td>10 Fév 2026</td><td>Grand Rex, Paris</td><td>-</td></tr>
+                    <tr><td>One To One</td><td><span class="tag">Retail</span></td><td>10-12 Mars 2026</td><td>Monaco</td><td>-</td></tr>
+                    <tr><td>VivaTech</td><td><span class="tag tech">Tech</span></td><td>17-20 Juin 2026</td><td>Paris</td><td>-</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="books">
+        <h2>📖 Bibliothèque & Lectures</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Discovery Discipline</h3>
+                <p><strong>Auteurs:</strong> Tristan Charvillat, Rémi Guyot</p>
+                <span class="tag pm">Méthodologie</span>
+                <p>La méthode radicale pour exceller en Product Discovery. Un classique pour les experts.</p>
+            </div>
+            <div class="card">
+                <h3>Livre Blanc : Les organisations orientées produit</h3>
+                <p><strong>Auteur:</strong> Thiga</p>
+                <span class="tag pm">Organisation</span>
+                <p>Explique comment transformer une organisation traditionnelle en organisation orientée Produit.</p>
+            </div>
+            <div class="card">
+                <h3>Steve Jobs</h3>
+                <p><strong>Auteur:</strong> Walter Isaacson</p>
+                <span class="tag">Biographie</span>
+                <p>Génial, un classique. Retour d'expérience inspirant.</p>
+            </div>
+            <div class="card">
+                <h3>Obviously Awesome</h3>
+                <p><strong>Auteur:</strong> April Dunford</p>
+                <span class="tag pmm">PMM</span>
+                <p>How to Nail Product Positioning so Customers Get It, Buy It, Love It.</p>
+            </div>
+            <div class="card">
+                <h3>Le Mom Test</h3>
+                <p><strong>Auteur:</strong> Rob Fitzpatrick</p>
+                <span class="tag pm">User Research</span>
+                <p>Comment parler avec les clients et apprendre si votre idée est bonne quand tout le monde vous ment.</p>
+            </div>
+            <div class="card">
+                <h3>Le principe de Peter</h3>
+                <p><strong>Auteurs:</strong> L.J. Peter, R. Hull</p>
+                <span class="tag">Société</span>
+                <p>Pourquoi tout employé tend à s'élever jusqu'à son seuil d'incompétence. Drôle et instructif.</p>
+            </div>
+             <div class="card">
+                <h3>Zero to One</h3>
+                <p><strong>Auteur:</strong> Peter Thiel</p>
+                <span class="tag tech">Start-up</span>
+            </div>
+            <div class="card">
+                <h3>La vache pourpre</h3>
+                <p><strong>Auteur:</strong> Seth Godin</p>
+                <span class="tag pmm">Marketing</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcasts">
+        <h2>🎧 Podcasts & Vidéos</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Clé de voute</h3>
+                <span class="tag pm">PM</span>
+                <p>Podcast sur le Product Management.</p>
+                <a href="https://podcast.ausha.co/clef-de-voute" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Lenny Rachitsky</h3>
+                <span class="tag pm">PM</span>
+                <p>Référence mondiale en Product.</p>
+                <a href="https://www.lennyrachitsky.com/" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Product Marketing Stories</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Histoires de Product Marketing.</p>
+                <a href="https://podcast.ausha.co/product-marketing-stories" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Scrum Life</h3>
+                <span class="tag pm">Youtube</span>
+                <p>Vidéos sur l'agilité et le Scrum.</p>
+                <a href="#" class="btn-link">Voir la chaîne ↗</a>
+            </div>
+             <div class="card">
+                <h3>Podcast sur l'IA</h3>
+                <span class="tag tech">IA</span>
+                <p>Attachment Hacking and the Rise of AI Psychosis</p>
+                <a href="https://podcasts.apple.com/us/podcast/attachment-hacking-and-the-rise-of-ai-psychosis/id1460030305?i=1000746022778" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="influencers">
+        <h2>⭐ Influenceurs & Newsletters</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom / Titre</th>
+                        <th>Type</th>
+                        <th>Sujet / Cible</th>
+                        <th>Lien</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Aakash Gupta</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/aagupta/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Pawel Huryn</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/pawel-huryn/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>April Dunford</td><td>Influenceur</td><td>PMM</td><td><a href="https://www.linkedin.com/in/aprildunford/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Marty Cagan</td><td>Influenceur</td><td>PM</td><td><a href="https://www.linkedin.com/in/cagan/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>The Product Compass</td><td>Newsletter</td><td>Product / IA</td><td><a href="https://www.productcompass.pm/" target="_blank">Site</a></td></tr>
+                    <tr><td>Lenny's Newsletter</td><td>Newsletter</td><td>Product General</td><td><a href="https://www.lennysnewsletter.com/" target="_blank">Site</a></td></tr>
+                    <tr><td>Tech Trash</td><td>Newsletter</td><td>Tech / Humour</td><td><a href="https://www.techtrash.fr/" target="_blank">Site</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tools">
+        <h2>🛠️ Outils, Decks & Partage (Yeiting)</h2>
+        <div class="grid">
+             <div class="card">
+                <h3>Gem: Explain it like Feynman</h3>
+                <span class="tag">Gemini</span>
+                <p>Pour l'inspiration et la vulgarisation.</p>
+                <a href="https://gemini.google.com/u/0/gem/056956f3d132" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Gem: Prompt Help</h3>
+                <span class="tag">Gemini</span>
+                <p>Aide à la rédaction de prompts.</p>
+                <a href="https://gemini.google.com/u/0/gem/daa47bdcd0af" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Deck: Kézako PMM ?</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Présentation par Alexandra.</p>
+                <a href="#" class="btn-link">Voir Slides ↗</a>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Retour d'xp Vibe Coding</h3>
+                <span class="tag">Interne</span>
+                <p>Owner: Clément | Status: Pas confirmé</p>
+            </div>
+             <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Les fondamentaux de l'IA</h3>
+                <span class="tag">Interne</span>
+                <p>Status: Pas confirmé</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Généré le 23 Janvier 2026 | Basé sur les fichiers "Initiative learning"</p>
+</footer>
+
+<script>
+    // Script simple de recherche
+    function filterContent() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        let rows = document.getElementsByTagName('tr');
+
+        // Filtrer les cartes
+        for (let i = 0; i < cards.length; i++) { 
+            if (cards[i].innerText.toLowerCase().includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+
+        // Filtrer les lignes de tableau (sauf les headers)
+        for (let i = 1; i < rows.length; i++) {
+            if (rows[i].innerText.toLowerCase().includes(input)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
 
 </body>
 </html>
