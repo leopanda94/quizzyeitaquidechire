@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiative Learning - Centre de Ressources</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #475569;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            margin-left: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Contenu Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Badges & Tags */
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .tag.pm { background-color: #dcfce7; color: #15803d; }
+        .tag.pmm { background-color: #fce7f3; color: #be185d; }
+        .tag.tech { background-color: #f1f5f9; color: #334155; }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f8fafc; }
+
+        /* Grille de cartes (pour Livres, Vidéos, etc) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { margin-top: 0; font-size: 1.1rem; }
+        .card p { font-size: 0.9rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .card .meta { font-size: 0.8rem; color: #94a3b8; margin-top: 1rem; }
+
+        a.btn-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        a.btn-link:hover { text-decoration: underline; }
+
+        /* Recherche */
+        #searchInput {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 200px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="nav-title">📚 Initiative Learning</div>
+        <input type="text" id="searchInput" placeholder="Rechercher..." onkeyup="filterContent()">
+        <div class="nav-links">
+            <a href="#events">Évènements</a>
+            <a href="#books">Bibliothèque</a>
+            <a href="#podcasts">Podcasts & Vidéos</a>
+            <a href="#influencers">Influenceurs</a>
+            <a href="#tools">Outils & Gems</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section id="events">
+        <h2>🗓️ Évènements & Conférences</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Évènement</th>
+                        <th>Domaine</th>
+                        <th>Dates</th>
+                        <th>Lieu</th>
+                        <th>Prix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>CES Tech Trends x FDDay</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>AI for Industry Summit</td><td><span class="tag tech">IA</span></td><td>2026?</td><td>Paris (Grand Palais)</td><td>660€</td></tr>
+                    <tr><td>NRF Retail Big Show</td><td><span class="tag">Retail</span></td><td>2026?</td><td>Porte de Versailles</td><td>-</td></tr>
+                    <tr><td>BIG / Bpifrance Inno Génération</td><td><span class="tag tech">Innovation</span></td><td>2026?</td><td>Accor Arena</td><td>Gratuit</td></tr>
+                    <tr><td>Flupa “Design médical"</td><td><span class="tag">Design</span></td><td>2026?</td><td>Ecole 42, Paris</td><td>Gratuit</td></tr>
+                    <tr><td>Big Data & AI Paris 2025</td><td><span class="tag tech">Data</span></td><td>2026?</td><td>-</td><td>-</td></tr>
+                    <tr><td>Agile en Seine 2025</td><td><span class="tag">Agile</span></td><td>2026?</td><td>Issy-les-Moulineaux</td><td>330€ - 450€</td></tr>
+                    <tr><td>CX Circle</td><td><span class="tag">Design</span></td><td>2026?</td><td>Paris 6e</td><td>Gratuit</td></tr>
+                    <tr><td>Tech Show Paris</td><td><span class="tag tech">Cyber</span></td><td>2026?</td><td>Porte de Versailles</td><td>Gratuit</td></tr>
+                    <tr><td>WebSummit</td><td><span class="tag tech">Tech</span></td><td>2026?</td><td>Lisbonne</td><td>-</td></tr>
+                    <tr><td>School of Product</td><td><span class="tag pm">Produit</span></td><td>2026?</td><td>Paris</td><td>-</td></tr>
+                    <tr><td>Tech For Retail</td><td><span class="tag">Retail</span></td><td>2026?</td><td>-</td><td>Gratuit / 99€</td></tr>
+                    <tr><td>CES Vegas</td><td><span class="tag tech">Tech</span></td><td>6-9 Jan 2026</td><td>Las Vegas</td><td>-</td></tr>
+                    <tr><td>TedX Paris</td><td><span class="tag">Inspi</span></td><td>10 Fév 2026</td><td>Grand Rex, Paris</td><td>-</td></tr>
+                    <tr><td>One To One</td><td><span class="tag">Retail</span></td><td>10-12 Mars 2026</td><td>Monaco</td><td>-</td></tr>
+                    <tr><td>VivaTech</td><td><span class="tag tech">Tech</span></td><td>17-20 Juin 2026</td><td>Paris</td><td>-</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="books">
+        <h2>📖 Bibliothèque & Lectures</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Discovery Discipline</h3>
+                <p><strong>Auteurs:</strong> Tristan Charvillat, Rémi Guyot</p>
+                <span class="tag pm">Méthodologie</span>
+                <p>La méthode radicale pour exceller en Product Discovery. Un classique pour les experts.</p>
+            </div>
+            <div class="card">
+                <h3>Livre Blanc : Les organisations orientées produit</h3>
+                <p><strong>Auteur:</strong> Thiga</p>
+                <span class="tag pm">Organisation</span>
+                <p>Explique comment transformer une organisation traditionnelle en organisation orientée Produit.</p>
+            </div>
+            <div class="card">
+                <h3>Steve Jobs</h3>
+                <p><strong>Auteur:</strong> Walter Isaacson</p>
+                <span class="tag">Biographie</span>
+                <p>Génial, un classique. Retour d'expérience inspirant.</p>
+            </div>
+            <div class="card">
+                <h3>Obviously Awesome</h3>
+                <p><strong>Auteur:</strong> April Dunford</p>
+                <span class="tag pmm">PMM</span>
+                <p>How to Nail Product Positioning so Customers Get It, Buy It, Love It.</p>
+            </div>
+            <div class="card">
+                <h3>Le Mom Test</h3>
+                <p><strong>Auteur:</strong> Rob Fitzpatrick</p>
+                <span class="tag pm">User Research</span>
+                <p>Comment parler avec les clients et apprendre si votre idée est bonne quand tout le monde vous ment.</p>
+            </div>
+            <div class="card">
+                <h3>Le principe de Peter</h3>
+                <p><strong>Auteurs:</strong> L.J. Peter, R. Hull</p>
+                <span class="tag">Société</span>
+                <p>Pourquoi tout employé tend à s'élever jusqu'à son seuil d'incompétence. Drôle et instructif.</p>
+            </div>
+             <div class="card">
+                <h3>Zero to One</h3>
+                <p><strong>Auteur:</strong> Peter Thiel</p>
+                <span class="tag tech">Start-up</span>
+            </div>
+            <div class="card">
+                <h3>La vache pourpre</h3>
+                <p><strong>Auteur:</strong> Seth Godin</p>
+                <span class="tag pmm">Marketing</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcasts">
+        <h2>🎧 Podcasts & Vidéos</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Clé de voute</h3>
+                <span class="tag pm">PM</span>
+                <p>Podcast sur le Product Management.</p>
+                <a href="https://podcast.ausha.co/clef-de-voute" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Lenny Rachitsky</h3>
+                <span class="tag pm">PM</span>
+                <p>Référence mondiale en Product.</p>
+                <a href="https://www.lennyrachitsky.com/" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Product Marketing Stories</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Histoires de Product Marketing.</p>
+                <a href="https://podcast.ausha.co/product-marketing-stories" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+            <div class="card">
+                <h3>Scrum Life</h3>
+                <span class="tag pm">Youtube</span>
+                <p>Vidéos sur l'agilité et le Scrum.</p>
+                <a href="#" class="btn-link">Voir la chaîne ↗</a>
+            </div>
+             <div class="card">
+                <h3>Podcast sur l'IA</h3>
+                <span class="tag tech">IA</span>
+                <p>Attachment Hacking and the Rise of AI Psychosis</p>
+                <a href="https://podcasts.apple.com/us/podcast/attachment-hacking-and-the-rise-of-ai-psychosis/id1460030305?i=1000746022778" target="_blank" class="btn-link">Écouter ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="influencers">
+        <h2>⭐ Influenceurs & Newsletters</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom / Titre</th>
+                        <th>Type</th>
+                        <th>Sujet / Cible</th>
+                        <th>Lien</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Aakash Gupta</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/aagupta/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Pawel Huryn</td><td>Influenceur</td><td>Product</td><td><a href="https://www.linkedin.com/in/pawel-huryn/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>April Dunford</td><td>Influenceur</td><td>PMM</td><td><a href="https://www.linkedin.com/in/aprildunford/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>Marty Cagan</td><td>Influenceur</td><td>PM</td><td><a href="https://www.linkedin.com/in/cagan/" target="_blank">LinkedIn</a></td></tr>
+                    <tr><td>The Product Compass</td><td>Newsletter</td><td>Product / IA</td><td><a href="https://www.productcompass.pm/" target="_blank">Site</a></td></tr>
+                    <tr><td>Lenny's Newsletter</td><td>Newsletter</td><td>Product General</td><td><a href="https://www.lennysnewsletter.com/" target="_blank">Site</a></td></tr>
+                    <tr><td>Tech Trash</td><td>Newsletter</td><td>Tech / Humour</td><td><a href="https://www.techtrash.fr/" target="_blank">Site</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tools">
+        <h2>🛠️ Outils, Decks & Partage (Yeiting)</h2>
+        <div class="grid">
+             <div class="card">
+                <h3>Gem: Explain it like Feynman</h3>
+                <span class="tag">Gemini</span>
+                <p>Pour l'inspiration et la vulgarisation.</p>
+                <a href="https://gemini.google.com/u/0/gem/056956f3d132" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Gem: Prompt Help</h3>
+                <span class="tag">Gemini</span>
+                <p>Aide à la rédaction de prompts.</p>
+                <a href="https://gemini.google.com/u/0/gem/daa47bdcd0af" target="_blank" class="btn-link">Accéder ↗</a>
+            </div>
+            <div class="card">
+                <h3>Deck: Kézako PMM ?</h3>
+                <span class="tag pmm">PMM</span>
+                <p>Présentation par Alexandra.</p>
+                <a href="#" class="btn-link">Voir Slides ↗</a>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Retour d'xp Vibe Coding</h3>
+                <span class="tag">Interne</span>
+                <p>Owner: Clément | Status: Pas confirmé</p>
+            </div>
+             <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3>Yeiting: Les fondamentaux de l'IA</h3>
+                <span class="tag">Interne</span>
+                <p>Status: Pas confirmé</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Généré le 23 Janvier 2026 | Basé sur les fichiers "Initiative learning"</p>
+</footer>
+
+<script>
+    // Script simple de recherche
+    function filterContent() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        let rows = document.getElementsByTagName('tr');
+
+        // Filtrer les cartes
+        for (let i = 0; i < cards.length; i++) { 
+            if (cards[i].innerText.toLowerCase().includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+
+        // Filtrer les lignes de tableau (sauf les headers)
+        for (let i = 1; i < rows.length; i++) {
+            if (rows[i].innerText.toLowerCase().includes(input)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
